@@ -18,7 +18,8 @@ exports.uploadFile = async (req, res) => {
 // Get Products with Pagination/Filter
 exports.getProducts = async (req, res) => {
   try {
-    const { page = 1, limit = 10, search = '', category = '', rating = 0 } = req.query;
+    const { page = 1, limit = 10, search = '', category = '' } = req.query;
+    const rating = parseFloat(req.query.rating) || 0;
     const offset = (page - 1) * limit;
 
     let query = `SELECT * FROM products WHERE 1=1`;
